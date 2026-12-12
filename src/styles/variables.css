@@ -1,0 +1,15 @@
+:root {
+  --kertas: #ffffff;
+  --meja: #eef0f1;
+  --tinta: #12202b;
+  --tinta-redup: #4b5a66;
+  --cyan: #0a7ea4;
+  --cyan-gelap: #075f7d;
+  --garis: #d3d9dd;
+  --bahaya: #b42318;
+  --sukses: #1b7a3e;
+  --radius: 3px;
+  --lebar: 1120px;
+  --font-judul: 'Archivo', system-ui, sans-serif;
+  --font-isi: 'Public Sans', system-ui, sans-serif;
+}

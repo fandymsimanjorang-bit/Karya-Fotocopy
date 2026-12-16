@@ -277,7 +277,7 @@ export default function ChatWidget() {
       {terbuka && (
         <div
           role="dialog"
-          aria-label="Asisten AI Karya Fotocopy"
+          aria-label="Asisten Karya Fotocopy"
           style={{
             width: '340px',
             maxWidth: 'calc(100vw - 32px)',
@@ -304,24 +304,8 @@ export default function ChatWidget() {
               justifyContent: 'space-between',
             }}
           >
-            <div>
-              <div style={{ fontWeight: 700, fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span>Asisten AI Karya Fotocopy</span>
-                <span
-                  style={{
-                    fontSize: '10px',
-                    backgroundColor: '#0284c7',
-                    padding: '2px 6px',
-                    borderRadius: '999px',
-                    fontWeight: 600,
-                  }}
-                >
-                  AI
-                </span>
-              </div>
-              <div style={{ fontSize: '11px', opacity: 0.85, marginTop: '2px' }}>
-                Online • Senin–Sabtu, 08.00–20.00
-              </div>
+            <div style={{ fontWeight: 700, fontSize: '14px' }}>
+              Asisten Karya Fotocopy
             </div>
             <button
               type="button"
@@ -390,7 +374,7 @@ export default function ChatWidget() {
                   border: '1px solid #e2e8f0',
                 }}
               >
-                AI sedang mengetik...
+                Sedang mengetik...
               </div>
             )}
             <div ref={bawahRef} />
@@ -484,7 +468,7 @@ export default function ChatWidget() {
       <button
         type="button"
         onClick={() => setTerbuka((prev) => !prev)}
-        aria-label="Buka Asisten AI"
+        aria-label="Buka Asisten Karya Fotocopy"
         style={{
           marginLeft: 'auto',
           display: 'flex',
@@ -501,7 +485,7 @@ export default function ChatWidget() {
           cursor: 'pointer',
         }}
       >
-        <span>{terbuka ? '✕ Tutup' : '💬 Tanya AI'}</span>
+        <span>{terbuka ? '✕ Tutup' : '💬 Tanya'}</span>
       </button>
     </div>
   )

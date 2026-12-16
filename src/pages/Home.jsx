@@ -9,6 +9,55 @@ export default function Home() {
 
   return (
     <>
+      <style>{`
+        @keyframes sheetFloat {
+          0%, 100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-8px);
+          }
+        }
+
+        .sheet-wrap {
+          animation: sheetFloat 3.5s ease-in-out infinite;
+          transition: transform 0.3s ease;
+        }
+
+        .sheet-wrap:hover {
+          animation-play-state: paused;
+        }
+
+        .sheet-wrap .sheet {
+          transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .sheet-wrap:hover .sheet {
+          box-shadow: 0 18px 36px rgba(9, 116, 155, 0.14);
+        }
+
+        .sheet-wrap .crop {
+          transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .sheet-wrap:hover .crop.tl { transform: translate(-3px, -3px); }
+        .sheet-wrap:hover .crop.tr { transform: translate(3px, -3px); }
+        .sheet-wrap:hover .crop.bl { transform: translate(-3px, 3px); }
+        .sheet-wrap:hover .crop.br { transform: translate(3px, 3px); }
+
+        .sheet-wrap .price-row {
+          padding: 4px 6px;
+          border-radius: 6px;
+          transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .sheet-wrap .price-row:hover {
+          transform: translateX(4px);
+          background-color: #f0f9ff;
+          color: #09749b;
+        }
+      `}</style>
+
       <section className="hero">
         <div className="container hero-grid">
           <div>

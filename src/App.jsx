@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import Layout from './components/layout/Layout'
 import ProtectedRoute from './components/common/ProtectedRoute'
+import ErrorBoundary from './components/common/ErrorBoundary'
 import ChatWidget from './components/common/ChatWidget'
 import Home from './pages/Home'
 import Layanan from './pages/Layanan'
@@ -11,6 +12,7 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import NotFound from './pages/NotFound'
 import Riwayat from './pages/Riwayat'
+import StatusPage from './pages/errors/StatusPage'
 import Dashboard from './pages/admin/Dashboard'
 import KelolaLayanan from './pages/admin/KelolaLayanan'
 import KelolaPesanan from './pages/admin/KelolaPesanan'
@@ -33,7 +35,7 @@ export default function App() {
   }
 
   return (
-    <>
+    <ErrorBoundary>
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
@@ -47,6 +49,27 @@ export default function App() {
           <Route path="/admin" element={<ProtectedRoute adminOnly><Dashboard /></ProtectedRoute>} />
           <Route path="/admin/layanan" element={<ProtectedRoute adminOnly><KelolaLayanan /></ProtectedRoute>} />
           <Route path="/admin/pesanan" element={<ProtectedRoute adminOnly><KelolaPesanan /></ProtectedRoute>} />
+
+          {/* Halaman status HTTP kustom (4xx & 5xx) */}
+          <Route path="/400" element={<StatusPage kode={400} />} />
+          <Route path="/401" element={<StatusPage kode={401} />} />
+          <Route path="/403" element={<StatusPage kode={403} />} />
+          <Route path="/404" element={<StatusPage kode={404} />} />
+          <Route path="/405" element={<StatusPage kode={405} />} />
+          <Route path="/408" element={<StatusPage kode={408} />} />
+          <Route path="/409" element={<StatusPage kode={409} />} />
+          <Route path="/413" element={<StatusPage kode={413} />} />
+          <Route path="/415" element={<StatusPage kode={415} />} />
+          <Route path="/422" element={<StatusPage kode={422} />} />
+          <Route path="/429" element={<StatusPage kode={429} />} />
+          <Route path="/500" element={<StatusPage kode={500} />} />
+          <Route path="/502" element={<StatusPage kode={502} />} />
+          <Route path="/503" element={<StatusPage kode={503} />} />
+          <Route path="/504" element={<StatusPage kode={504} />} />
+          <Route path="/505" element={<StatusPage kode={505} />} />
+
+          {/* Referensi semua kode status: /error/418, /error/511, dll. */}
+          <Route path="/error/:kode" element={<StatusPage />} />
 
           <Route path="*" element={<NotFound />} />
         </Route>
@@ -80,6 +103,6 @@ export default function App() {
       )}
 
       <ChatWidget />
-    </>
+    </ErrorBoundary>
   )
 }

@@ -1,8 +1,36 @@
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+  "routes": [
+    { "src": "/400", "dest": "/index.html", "status": 400 },
+    { "src": "/401", "dest": "/index.html", "status": 401 },
+    { "src": "/403", "dest": "/index.html", "status": 403 },
+    { "src": "/404", "dest": "/index.html", "status": 404 },
+    { "src": "/405", "dest": "/index.html", "status": 405 },
+    { "src": "/408", "dest": "/index.html", "status": 408 },
+    { "src": "/409", "dest": "/index.html", "status": 409 },
+    { "src": "/413", "dest": "/index.html", "status": 413 },
+    { "src": "/415", "dest": "/index.html", "status": 415 },
+    { "src": "/422", "dest": "/index.html", "status": 422 },
+    { "src": "/429", "dest": "/index.html", "status": 429 },
+    { "src": "/500", "dest": "/index.html", "status": 500 },
+    { "src": "/502", "dest": "/index.html", "status": 502 },
+    { "src": "/503", "dest": "/index.html", "status": 503 },
+    { "src": "/504", "dest": "/index.html", "status": 504 },
+    { "src": "/505", "dest": "/index.html", "status": 505 },
+
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/layanan", "dest": "/index.html" },
+    { "src": "/kontak", "dest": "/index.html" },
+    { "src": "/login", "dest": "/index.html" },
+    { "src": "/daftar", "dest": "/index.html" },
+    { "src": "/pesan", "dest": "/index.html" },
+    { "src": "/pesanan-saya", "dest": "/index.html" },
+    { "src": "/admin", "dest": "/index.html" },
+    { "src": "/admin/layanan", "dest": "/index.html" },
+    { "src": "/admin/pesanan", "dest": "/index.html" },
+    { "src": "/error/.*", "dest": "/index.html" },
+
+    { "handle": "filesystem" },
+
+    { "src": "/(.*)", "dest": "/index.html", "status": 404 }
   ]
 }

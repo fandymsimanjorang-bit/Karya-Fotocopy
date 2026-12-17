@@ -16,7 +16,7 @@ export default function KelolaLayanan() {
     try {
       setItems(await getAllServices())
     } catch (e) {
-      setMsg('Gagal memuat: ' + e.message)
+      setMsg('Gagal memuat (kode ' + (e.status ?? 500) + '): ' + e.message)
     } finally {
       setLoading(false)
     }

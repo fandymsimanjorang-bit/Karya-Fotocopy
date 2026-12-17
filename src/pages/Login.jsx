@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { validasiEmail, validasiPassword, dariSupabase } from '../lib/httpError'
 import Button from '../components/ui/Button'
 
 export default function Login() {
@@ -13,11 +14,20 @@ export default function Login() {
 
   async function onSubmit(e) {
     e.preventDefault()
-    setBusy(true)
     setError('')
+
+    // Validasi sisi klien: 400 format salah, 422 password terlalu pendek
+    const salah = validasiEmail(email) || validasiPassword(password)
+    if (salah) return setError(`[${salah.status}] ${salah.message}`)
+
+    setBusy(true)
     const { error } = await signIn(email, password)
     setBusy(false)
-    if (error) return setError('Email atau password salah.')
+    if (error) {
+      // Kredensial salah -> dipetakan ke 401 Unauthorized
+      const err = dariSupabase(error, 'Email atau password salah.')
+      return setError(`[${err.status}] ${err.message}`)
+    }
     navigate('/')
   }
 

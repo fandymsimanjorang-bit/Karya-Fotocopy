@@ -30,7 +30,7 @@ export default function KelolaPesanan() {
   }
 
   if (loading) return <Loading />
-  if (error) return <p className="container error">Gagal memuat: {error.message}</p>
+  if (error) return <p className="container error">Gagal memuat (kode {error.status ?? 500}): {error.message}</p>
 
   return (
     <section className="container section">

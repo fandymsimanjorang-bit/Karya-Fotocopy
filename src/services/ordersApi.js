@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabaseClient'
+import { dariSupabase } from '../lib/httpError'
 
 const SELECT = '*, services(name)'
 
@@ -8,7 +9,7 @@ export async function createOrder(order) {
     .insert(order)
     .select()
     .single()
-  if (error) throw error
+  if (error) throw dariSupabase(error, 'Pesanan gagal dibuat. Periksa kembali isian Anda.')
   return data
 }
 
@@ -19,7 +20,7 @@ export async function getOrdersByUser(userId) {
     .select(SELECT)
     .eq('user_id', userId)
     .order('created_at', { ascending: false })
-  if (error) throw error
+  if (error) throw dariSupabase(error, 'Pesanan gagal dimuat.')
   return data
 }
 
@@ -29,11 +30,11 @@ export async function getAllOrders() {
     .from('orders')
     .select(SELECT)
     .order('created_at', { ascending: false })
-  if (error) throw error
+  if (error) throw dariSupabase(error, 'Data pesanan gagal dimuat.')
   return data
 }
 
 export async function updateOrderStatus(id, status) {
   const { error } = await supabase.from('orders').update({ status }).eq('id', id)
-  if (error) throw error
+  if (error) throw dariSupabase(error, 'Status pesanan gagal diperbarui.')
 }

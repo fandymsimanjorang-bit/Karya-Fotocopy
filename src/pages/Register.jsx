@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { validasiEmail, validasiPassword, dariSupabase } from '../lib/httpError'
 import Button from '../components/ui/Button'
 
 export default function Register() {
@@ -15,12 +16,24 @@ export default function Register() {
 
   async function onSubmit(e) {
     e.preventDefault()
-    setBusy(true)
     setError('')
     setInfo('')
+
+    // Validasi sisi klien sebelum mengirim ke server
+    if (!nama.trim()) {
+      return setError('[400] Nama lengkap wajib diisi.')
+    }
+    const salah = validasiEmail(email) || validasiPassword(password)
+    if (salah) return setError(`[${salah.status}] ${salah.message}`)
+
+    setBusy(true)
     const { data, error } = await signUp(email, password, nama)
     setBusy(false)
-    if (error) return setError(error.message)
+    if (error) {
+      // Email terdaftar / data bentrok -> 409, lainnya dipetakan otomatis
+      const err = dariSupabase(error, error.message)
+      return setError(`[${err.status}] ${err.message}`)
+    }
     if (data.session) navigate('/') // konfirmasi email dimatikan: langsung masuk
     else setInfo('Pendaftaran berhasil. Cek email Anda untuk konfirmasi, lalu masuk.')
   }

@@ -5,6 +5,7 @@ import { useServices } from '../hooks/useServices'
 import { createOrder } from '../services/ordersApi'
 import { uploadOrderFile } from '../services/storageApi'
 import { rupiah } from '../utils/format'
+import { validasiTelepon, dariSupabase } from '../lib/httpError'
 
 const MAKS_MB = 20
 const TIPE_FILE = '.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png'
@@ -40,7 +41,7 @@ export default function Pesan() {
   function onFile(e) {
     const f = e.target.files[0]
     if (f && f.size > MAKS_MB * 1024 * 1024) {
-      setPesan({ tipe: 'error', teks: `Ukuran file maksimal ${MAKS_MB} MB. File Anda ${(f.size / 1024 / 1024).toFixed(1)} MB.` })
+      setPesan({ tipe: 'error', teks: `[413] Ukuran file maksimal ${MAKS_MB} MB. File Anda ${(f.size / 1024 / 1024).toFixed(1)} MB.` })
       e.target.value = ''
       return setFile(null)
     }
@@ -50,8 +51,12 @@ export default function Pesan() {
 
   async function onSubmit(e) {
     e.preventDefault()
-    if (!layanan) return setPesan({ tipe: 'error', teks: 'Pilih layanan terlebih dahulu.' })
-    if (jumlah < 1) return setPesan({ tipe: 'error', teks: 'Jumlah minimal 1.' })
+    if (!layanan) return setPesan({ tipe: 'error', teks: '[422] Pilih layanan terlebih dahulu.' })
+    if (jumlah < 1) return setPesan({ tipe: 'error', teks: '[422] Jumlah minimal 1.' })
+
+    // Validasi nomor WhatsApp sebelum mengirim (422 bila format salah)
+    const salahHp = validasiTelepon(form.customer_phone)
+    if (salahHp) return setPesan({ tipe: 'error', teks: `[${salahHp.status}] ${salahHp.message}` })
 
     setBusy(true)
     setPesan(null)
@@ -69,7 +74,8 @@ export default function Pesan() {
       })
       setTerkirim(true)
     } catch (err) {
-      setPesan({ tipe: 'error', teks: 'Pesanan gagal dikirim: ' + err.message })
+      const e2 = dariSupabase(err, 'Pesanan gagal dikirim.')
+      setPesan({ tipe: 'error', teks: `[${e2.status}] ${e2.message}` })
     } finally {
       setBusy(false)
     }

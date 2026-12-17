@@ -246,6 +246,41 @@ td.aksi .btn { padding: 0.4rem 0.8rem; }
 .card p { margin: 0; }
 .angka { font-family: var(--font-judul); font-size: 2rem; font-weight: 700; line-height: 1.2; }
 
+/* ---------- Halaman error HTTP ---------- */
+.error-page { max-width: 660px; margin: 0 auto; }
+.error-ikon { display: block; margin: 0 auto 0.75rem; }
+.error-page-kode {
+  margin: 0;
+  font-family: var(--font-judul);
+  font-size: clamp(3.6rem, 11vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--cyan);
+}
+.error-page h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-top: 0.5rem; }
+.error-page-pesan { color: var(--tinta-redup); }
+.error-page-detail {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  background: var(--meja);
+  border: 1px dashed var(--garis);
+  font-size: 0.875rem;
+  color: var(--tinta-redup);
+}
+.error-page-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+.error-page-bantuan {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: var(--tinta-redup);
+}
+
 /* ---------- Footer ---------- */
 .footer { background: var(--tinta); color: #c3cdd4; padding: 3rem 0 1.5rem; }
 .footer a { color: #fff; }
